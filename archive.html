@@ -589,8 +589,9 @@
         <button class="chip" data-filter="all" aria-pressed="true">All</button>
         <button class="chip" data-filter="fall25" aria-pressed="false">Fall '25</button>
         <button class="chip" data-filter="winter26" aria-pressed="false">Winter '26</button>
+        <button class="chip" data-filter="fall26" aria-pressed="false">Fall '26</button>
       </div>
-      <div class="count" id="count">11 events · 7 recordings · 4 slide decks</div>
+      <div class="count" id="count">12 events · 7 recordings · 4 slide decks</div>
     </div>
   </div>
 </header>
@@ -612,6 +613,16 @@
       <div class="term-meta">5 events · concluded</div>
     </div>
     <div class="grid" id="winter26-grid"></div>
+  </div>
+</section>
+
+<section class="term-section" data-term="fall26">
+  <div class="wrap" style="margin-top:80px;">
+    <div class="term-head reveal">
+      <div class="term-title">Fall <span class="year">2026</span></div>
+      <div class="term-meta">1 event · in progress</div>
+    </div>
+    <div class="grid" id="fall26-grid"></div>
   </div>
 </section>
 
@@ -917,6 +928,7 @@
 
   const photoSets = {
     gbm:['images/aic-fall-gbm.jpg'],
+    zeinaLubus:['images/events/aic-guest-speaker-zeina-lubus.jpg'],
     nine:[
       'images/w05.jpg', 'images/w06.jpg', 'images/w07.jpg', 'images/w08.jpg', 'images/w09.jpg',
       'images/w10.jpg', 'images/w11.jpg', 'images/w12.jpg', 'images/w13.jpg', 'images/w14.jpg',
@@ -1036,6 +1048,12 @@
         href:'https://mediasite-cecs.umd.umich.edu/Mediasite/Play/03592f1cc9404ce4af437a5c69e792051d', label:'Open in MediaSite', provider:'mediasite',
       },
     },
+    {
+      id:'guest-zeina-lubus', term:'fall26', marker:'AIC', tag:'Guest speaker', date:'Dec 1, 2026', location:'ELB 1321',
+      title:'AI in Product Management, from Concept to Delivery',
+      blurb:'Zeina Lubus, Principal Product Manager at Dun & Bradstreet, led a talk and workshop on how AI can support each stage of the product management lifecycle, from early concept through delivery.',
+      gallery:photoSets.zeinaLubus,
+    },
   ];
 
   const workshopById = new Map(workshops.map(workshop => [workshop.id, workshop]));
@@ -1095,7 +1113,7 @@
     `;
   }
 
-  for(const term of ['fall25', 'winter26']){
+  for(const term of ['fall25', 'winter26', 'fall26']){
     document.getElementById(`${term}-grid`).innerHTML = workshops
       .filter(workshop => workshop.term === term)
       .map(cardHTML)
